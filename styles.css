@@ -984,7 +984,7 @@ p, .term-line, .term-text{
     font-size: 0.62rem;
     line-height: 1.35;
 }
-.live-custom-status::before{ content: "//_STATUS "; color: var(--accent); }
+.live-custom-status::before{ content: "STATUS "; color: var(--accent); }
 .hero-live-updated{
     margin-top: 11px;
     color: rgba(230, 226, 222, 0.35);
@@ -1760,12 +1760,6 @@ body.no-scroll{
     color: var(--accent-blue);
 }
 
-.hero-footer-note{
-    color: rgba(230, 226, 222, 0.42);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-}
-
 .tech-panel{
     isolation: isolate;
 }
@@ -1864,9 +1858,6 @@ body.no-scroll{
         transform: translate(-3px, -3px);
     }
 
-    .hero-footer-note{
-        line-height: 1.4;
-    }
 }
 
 /* Orange stays the signature accent; secondary colors are supporting hits only. */
@@ -1912,4 +1903,178 @@ body.no-scroll{
 
 .contrib-card{
     background: rgba(255, 59, 0, 0.06);
+}
+
+
+/* Editorial / music-poster pass: authored tension instead of terminal theater. */
+.sys-label{ display: none; }
+
+.sys-header{
+    display: block;
+    margin-bottom: 34px;
+}
+
+.hero-panel{
+    width: min(1180px, 100%);
+}
+
+h1{
+    font-size: clamp(5.2rem, 18vw, 15rem);
+    letter-spacing: -0.07em;
+    text-shadow: 8px 7px 0 var(--accent), -3px -2px 0 rgba(230, 226, 222, 0.2);
+}
+
+.hero-main-grid{
+    gap: 34px;
+}
+
+.keycap{
+    min-height: 58px;
+    justify-content: flex-start;
+    padding-inline: 18px;
+    border-radius: 0;
+    box-shadow: 8px 8px 0 var(--accent);
+}
+
+.keycap:nth-child(1){ transform: rotate(-1.2deg); }
+.keycap:nth-child(2){ transform: rotate(0.8deg); }
+.keycap-wrapper{ transform: rotate(-0.45deg); }
+.keycap:nth-child(4){ transform: rotate(1.1deg); }
+.keycap:nth-child(1):hover,
+.keycap:nth-child(1):focus-visible{ transform: translate(-4px, -4px) rotate(-1.2deg); }
+.keycap:nth-child(2):hover,
+.keycap:nth-child(2):focus-visible{ transform: translate(-4px, -4px) rotate(0.8deg); }
+.keycap-wrapper:hover,
+.keycap-wrapper:focus-within{ transform: translate(-4px, -4px) rotate(-0.45deg); }
+.keycap:nth-child(4):hover,
+.keycap:nth-child(4):focus-visible{ transform: translate(-4px, -4px) rotate(1.1deg); }
+
+.keycap-red,
+.keycap-blue,
+.keycap-pink,
+.keycap-green-wrap .keycap{
+    box-shadow: 8px 8px 0 var(--accent);
+}
+
+.hero-live-feed{
+    border: 3px solid var(--fg);
+    border-left: 12px solid var(--accent);
+    border-radius: 0;
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: 10px 10px 0 var(--fg);
+    transform: rotate(-1deg);
+}
+
+.hero-live-header,
+.hero-live-feed .hero-live-status,
+.hero-live-feed .live-meta,
+.hero-live-feed .hero-live-updated{
+    color: rgba(10, 8, 7, 0.72);
+    border-color: rgba(10, 8, 7, 0.3);
+}
+
+.hero-live-feed .live-signal,
+.hero-live-feed .live-activity-kicker,
+.hero-live-feed .live-meta span:last-child{
+    color: var(--bg);
+}
+
+.hero-live-feed .live-art-wrap{
+    border-color: var(--bg);
+    background: var(--bg);
+}
+
+.hero-live-feed .live-identity-copy strong,
+.hero-live-feed .hero-live-copy h2{
+    color: var(--bg);
+}
+
+.hero-live-feed .live-identity-copy span,
+.hero-live-feed .hero-live-copy p{
+    color: rgba(10, 8, 7, 0.68);
+}
+
+.hero-live-feed .live-avatar{
+    border-color: var(--bg);
+}
+
+.sections{
+    gap: 62px;
+}
+
+.tech-panel{
+    border: 3px solid var(--fg);
+    border-radius: 0;
+    backdrop-filter: none;
+    box-shadow: 10px 10px 0 var(--accent);
+}
+
+.section-world{
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.section-world .panel-header,
+.section-world .panel-header h2,
+.section-world .crosshair,
+.section-world .readout-header,
+.section-world .term-text{
+    color: var(--bg);
+}
+
+.section-world .panel-header,
+.section-world .clinical-readout{
+    border-color: rgba(10, 8, 7, 0.45);
+}
+
+.section-world .mc-card{
+    color: var(--bg);
+    border-color: var(--bg);
+    background: rgba(10, 8, 7, 0.12);
+    box-shadow: 5px 5px 0 var(--bg);
+}
+
+.section-world .mc-card:nth-child(2){
+    background: rgba(230, 226, 222, 0.18);
+    border-color: var(--bg);
+}
+
+.section-world .mc-card p{ color: rgba(10, 8, 7, 0.72); }
+.section-world .mc-season,
+.section-world .mc-link{ color: var(--bg); }
+.section-world .mc-season{ border-color: var(--bg); }
+
+.section-dev .mc-card:first-child{ transform: rotate(-1.5deg); }
+.section-dev .mc-card:last-child{ transform: rotate(0.9deg); }
+
+@media (max-width: 700px){
+    h1{
+        font-size: clamp(4.1rem, 20vw, 7rem);
+        text-shadow: 5px 5px 0 var(--accent), -2px -1px 0 rgba(230, 226, 222, 0.2);
+    }
+
+    .hero-live-feed{
+        transform: none;
+    }
+
+    .keycap:nth-child(1),
+    .keycap:nth-child(2),
+    .keycap-wrapper,
+    .keycap:nth-child(4),
+    .section-dev .mc-card:first-child,
+    .section-dev .mc-card:last-child{
+        transform: none;
+    }
+
+    .keycap:nth-child(1):hover,
+    .keycap:nth-child(1):focus-visible,
+    .keycap:nth-child(2):hover,
+    .keycap:nth-child(2):focus-visible,
+    .keycap-wrapper:hover,
+    .keycap-wrapper:focus-within,
+    .keycap:nth-child(4):hover,
+    .keycap:nth-child(4):focus-visible{
+        transform: translate(-3px, -3px);
+    }
 }
