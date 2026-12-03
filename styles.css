@@ -1735,51 +1735,6 @@ body.no-scroll{
     --ink: #0a0807;
 }
 
-body{
-    background:
-        radial-gradient(circle at 78% 12%, rgba(255, 79, 179, 0.08), transparent 22rem),
-        radial-gradient(circle at 12% 58%, rgba(0, 217, 255, 0.07), transparent 28rem),
-        var(--bg);
-}
-
-.hero-title-wrap{
-    position: relative;
-}
-
-.hero-tagline{
-    max-width: 31rem;
-    margin-top: 18px;
-    color: var(--fg);
-    font-family: var(--ui-font);
-    font-size: clamp(0.78rem, 1.4vw, 1rem);
-    letter-spacing: 0.045em;
-    line-height: 1.4;
-}
-
-.hero-tagline::before{
-    content: "//_";
-    color: var(--accent);
-    margin-right: 6px;
-}
-
-.hero-sticker{
-    position: absolute;
-    top: -18px;
-    right: 1%;
-    z-index: 2;
-    padding: 10px 12px 8px;
-    color: var(--ink);
-    background: var(--accent-green);
-    font-family: var(--ui-font);
-    font-size: 0.57rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    line-height: 1.15;
-    text-align: center;
-    transform: rotate(7deg);
-    box-shadow: 5px 5px 0 var(--accent-pink);
-}
-
 .keycap-red{ box-shadow: 6px 6px 0 var(--accent-red); }
 .keycap-blue{ box-shadow: 6px 6px 0 var(--accent-blue); }
 .keycap-pink{ box-shadow: 6px 6px 0 var(--accent-pink); }
@@ -1813,19 +1768,6 @@ body{
 
 .tech-panel{
     isolation: isolate;
-}
-
-.tech-panel::after{
-    content: "";
-    position: absolute;
-    top: 18px;
-    right: 22px;
-    width: 72px;
-    height: 7px;
-    background: repeating-linear-gradient(90deg, var(--accent), var(--accent) 7px, transparent 7px, transparent 12px);
-    opacity: 0.78;
-    transform: rotate(-2deg);
-    pointer-events: none;
 }
 
 .section-gaming{
@@ -1900,18 +1842,6 @@ body{
 }
 
 @media (max-width: 700px){
-    .hero-sticker{
-        top: -22px;
-        right: 0;
-        transform: scale(0.82) rotate(7deg);
-        transform-origin: right top;
-    }
-
-    .hero-tagline{
-        margin-top: 14px;
-        font-size: 0.72rem;
-    }
-
     .hero-live-feed,
     .section-gaming,
     .section-world,
