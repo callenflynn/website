@@ -2078,3 +2078,122 @@ h1{
         transform: translate(-3px, -3px);
     }
 }
+
+
+/* Dark-mode correction: charcoal surfaces, orange structure, bold contrast. */
+body{
+    background: var(--bg);
+    color: var(--fg);
+}
+
+.keycap,
+.keycap-red,
+.keycap-blue,
+.keycap-pink,
+.keycap-green-wrap .keycap{
+    color: var(--fg);
+    background: #15110f;
+    border-color: var(--accent);
+    box-shadow: 8px 8px 0 var(--accent);
+}
+
+.keycap::before{
+    background: rgba(230, 226, 222, 0.04);
+}
+
+.hero-live-feed{
+    background: #171311;
+    color: var(--fg);
+    border-color: var(--accent);
+    border-left-color: var(--accent);
+    box-shadow: 10px 10px 0 var(--accent);
+}
+
+.hero-live-header,
+.hero-live-feed .hero-live-status,
+.hero-live-feed .live-meta,
+.hero-live-feed .hero-live-updated{
+    color: rgba(230, 226, 222, 0.62);
+    border-color: rgba(230, 226, 222, 0.22);
+}
+
+.hero-live-feed .live-signal,
+.hero-live-feed .live-activity-kicker,
+.hero-live-feed .live-meta span:last-child,
+.hero-live-feed .hero-live-updated{
+    color: var(--accent);
+}
+
+.hero-live-feed .live-art-wrap{
+    border-color: rgba(230, 226, 222, 0.28);
+    background: #0e0c0a;
+}
+
+.hero-live-feed .live-identity-copy strong,
+.hero-live-feed .hero-live-copy h2{
+    color: var(--fg);
+}
+
+.hero-live-feed .live-identity-copy span,
+.hero-live-feed .hero-live-copy p{
+    color: rgba(230, 226, 222, 0.62);
+}
+
+.hero-live-feed .live-avatar{
+    border-color: var(--accent);
+}
+
+.tech-panel,
+.section-gaming,
+.section-world,
+.section-dev{
+    background: rgba(13, 10, 8, 0.92);
+    color: var(--fg);
+    border-color: rgba(230, 226, 222, 0.2);
+    box-shadow: 10px 10px 0 var(--accent);
+}
+
+.section-gaming .panel-header h2,
+.section-world .panel-header h2,
+.section-dev .panel-header h2,
+.section-gaming .crosshair,
+.section-world .crosshair,
+.section-dev .crosshair,
+.section-gaming .clinical-readout,
+.section-world .clinical-readout,
+.section-dev .clinical-readout{
+    color: var(--fg);
+    border-color: var(--accent);
+}
+
+.section-world .panel-header,
+.section-world .clinical-readout{
+    border-color: rgba(230, 226, 222, 0.2);
+}
+
+.section-world .mc-card,
+.section-world .mc-card:nth-child(2){
+    color: var(--fg);
+    border-color: rgba(230, 226, 222, 0.22);
+    background: rgba(10, 8, 7, 0.72);
+    box-shadow: 5px 5px 0 var(--accent);
+}
+
+.section-world .mc-card p{ color: rgba(230, 226, 222, 0.65); }
+.section-world .mc-season,
+.section-world .mc-link{ color: var(--accent); }
+.section-world .mc-season{ border-color: var(--accent); }
+
+.contrib-card{
+    background: rgba(255, 59, 0, 0.06);
+}
+
+@media (max-width: 700px){
+    .keycap,
+    .keycap-red,
+    .keycap-blue,
+    .keycap-pink,
+    .keycap-green-wrap .keycap{
+        box-shadow: 5px 5px 0 var(--accent);
+    }
+}
