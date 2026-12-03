@@ -7,7 +7,7 @@
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/assets/site-icon/web/apple-touch-icon.png">
     <title>Callen.</title>
-    <meta name="description" content="My personal website">
+    <meta name="description" content="Callen's corner of the internet — games, code, music, and unfinished ideas.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,22 +40,26 @@
         <main class="hero-panel reveal-section">
             <header class="sys-header">
                 <span class="sys-label" aria-hidden="true">[SYS.01]</span>
-                <h1 class="reveal-item">CALLEN<span class="accent-dot">.</span></h1>
+                <div class="hero-title-wrap">
+                    <span class="hero-sticker" aria-hidden="true">NO<br>FIXED<br>BUILD</span>
+                    <h1 class="reveal-item">CALLEN<span class="accent-dot">.</span></h1>
+                    <p class="hero-tagline reveal-item">Games, code, music, and unfinished ideas.</p>
+                </div>
             </header>
 
             <div class="hero-main-grid">
                 <div class="hero-links tactical-grid socials">
-                    <a href="https://github.com/callenflynn" target="_blank" rel="noopener" class="keycap reveal-item">
+                    <a href="https://github.com/callenflynn" target="_blank" rel="noopener" class="keycap keycap-red reveal-item">
                         <span class="keycap-icon"><img src="/assets/github.ico" alt=""></span>
                         <span class="keycap-text">GITHUB</span>
                     </a>
 
-                    <a href="https://discord.com/users/1409705687159668736" target="_blank" rel="noopener" class="keycap reveal-item">
+                    <a href="https://discord.com/users/1409705687159668736" target="_blank" rel="noopener" class="keycap keycap-blue reveal-item">
                         <span class="keycap-icon"><img src="/assets/discord.ico" alt=""></span>
                         <span class="keycap-text">DISCORD</span>
                     </a>
 
-                    <div class="keycap-wrapper reveal-item">
+                    <div class="keycap-wrapper keycap-green-wrap reveal-item">
                         <a href="https://open.spotify.com/user/8mhqni5h0nxmjouk24zlf2x6u?trackId=3eZtvFincPvFVPzANPU5px" target="_blank" rel="noopener" class="keycap keycap-spotify">
                             <span class="keycap-icon"><img src="/assets/spotify.ico" alt=""></span>
                             <span class="keycap-text">SPOTIFY</span>
@@ -70,7 +74,7 @@
                         </div>
                     </div>
 
-                    <a href="https://blog.callen.page/" target="_blank" rel="noopener" class="keycap reveal-item">
+                    <a href="https://blog.callen.page/" target="_blank" rel="noopener" class="keycap keycap-pink reveal-item">
                         <span class="keycap-icon"><img src="/assets/writefreely.svg" alt=""></span>
                         <span class="keycap-text">BLOG</span>
                     </a>
@@ -78,7 +82,7 @@
 
                 <section class="hero-live-feed reveal-item" aria-label="Live Discord activity">
                     <header class="hero-live-header">
-                        <span>//_LIVE_FEED</span>
+                        <span>//_WHAT'S HAPPENING</span>
                         <span class="live-signal" id="liveSignal" aria-label="Live feed status"><i></i>SYNCING</span>
                     </header>
                     <div class="hero-live-body live-activity-card" id="liveActivityCard" data-state="loading">
@@ -121,7 +125,7 @@
                         </div>
                     </div>
                     <div class="live-custom-status" id="liveCustomStatus" hidden></div>
-                    <p class="hero-live-updated" id="liveUpdated" aria-live="polite">//_WAITING FOR FIRST SYNC</p>
+                    <p class="hero-live-updated" id="liveUpdated" aria-live="polite">//_WAITING FOR THE SIGNAL</p>
                 </section>
             </div>
 
@@ -131,18 +135,16 @@
                     <span class="scroll-arrow">↓</span>
                     <span class="scroll-text">SCROLL</span>
                 </div>
-                <div class="counter">
-                    <script src="https://counter.websiteout.com/js/8/0/83/0"></script>
-                </div>
+                <span class="hero-footer-note">MADE ON THE INTERNET / STILL IN PROGRESS</span>
             </footer>
         </main>
 
         <!-- SECTIONS -->
         <div class="sections">
         <!-- GAMING -->
-        <section class="section tech-panel reveal-section" aria-label="Gaming profiles">
+        <section class="section tech-panel section-gaming reveal-section" aria-label="Gaming profiles">
             <header class="panel-header">
-                <h2>//_GAMING_STATS</h2>
+                <h2>//_PLAYING_NOW</h2>
                 <span class="crosshair" aria-hidden="true">+</span>
             </header>
             <div class="clinical-readout">
@@ -151,7 +153,7 @@
                     <span>LOG: 471</span>
                     <span class="readout-accent terminal-cursor" data-terminal="true">>REF_OAK_REFINE</span>
                 </div>
-                <p class="term-text">//_TRACKING ACTIVE PROFILES ACROSS DISTRIBUTED NETWORKS.</p>
+                <p class="term-text">//_A SMALL ARCHIVE OF THE GAMES I KEEP COMING BACK TO.</p>
                 <div class="profile-grid">
                     <a href="https://www.exophase.com/user/Tinnyimp7960770" target="_blank" rel="noopener" class="profile-card profile-card-exophase">
                         <span class="profile-card-label"><img src="/assets/exophase.ico" alt="">Exophase <b class="card-arrow">↗</b></span>
@@ -170,9 +172,9 @@
         </section>
 
         <!-- MINECRAFT -->
-        <section class="section tech-panel reveal-section" aria-label="Minecraft">
+        <section class="section tech-panel section-world reveal-section" aria-label="Minecraft">
             <header class="panel-header">
-                <h2>//_WORLD_DATA</h2>
+                <h2>//_WORLDS I BUILT</h2>
                 <span class="crosshair" aria-hidden="true">+</span>
             </header>
             <div class="clinical-readout">
@@ -180,7 +182,7 @@
                     <span>SERVER: CONCORD_SMP</span>
                     <span class="readout-accent">>SEASON_3..SEASON_4</span>
                 </div>
-                <p class="term-text">//_Voxel construction archives. Active seasons and historical build data.</p>
+                <p class="term-text">//_FRIENDS, BLOCKS, AND A FEW YEARS OF TERRAIN DAMAGE.</p>
                 <div class="mc-grid">
                     <a href="https://concord-smp.vercel.app" target="_blank" rel="noopener" class="mc-card show-bg">
                         <img class="mc-bg" src="https://concord-smp.vercel.app/images/screenshot-43.png" alt="" aria-hidden="true" loading="lazy">
@@ -200,9 +202,9 @@
         </section>
 
         <!-- CODING -->
-        <section class="section tech-panel reveal-section" aria-label="Development">
+        <section class="section tech-panel section-dev reveal-section" aria-label="Development">
             <header class="panel-header">
-                <h2>//_DEV_SECTOR</h2>
+                <h2>//_MAKING THINGS</h2>
                 <span class="crosshair" aria-hidden="true">+</span>
             </header>
             <div class="clinical-readout">
@@ -211,7 +213,7 @@
                     <span>AFFILIATION: PRETTY_COOL_STUDIO</span>
                     <span class="readout-accent">>COLLAB_EST</span>
                 </div>
-                <p class="term-text">//_Active projects, tooling, and repository health indicators.</p>
+                <p class="term-text">//_TOOLS, EXPERIMENTS, AND PROJECTS THAT ESCAPED THE NOTES APP.</p>
                 <div class="dev-grid">
 
                     <a href="https://cstaks.github.io/" target="_blank" rel="noopener" class="mc-card">
