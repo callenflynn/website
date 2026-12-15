@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/assets/site-icon/web/favicon.ico" sizes="any">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/assets/site-icon/web/apple-touch-icon.png">
+    <title>Callen.</title>
+    <meta name="description" content="my site">
+    <meta name="robots" content="noindex">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="me" href="https://mastodon.callen.page/@cal">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <noscript><style>.reveal-item { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+    <!-- Full-screen halftone image mosaic background -->
+    <div class="bg-mosaic" aria-hidden="true">
+        <div class="bg-mosaic-track" id="bgMosaicTrack">
+            <div class="bg-mosaic-grid" id="gameMosaic"></div>
+        </div>
+    </div>
+
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <a class="map-link reveal-item" id="mapToggleBtn" href="#map" aria-label="Toggle site map" title="Toggle map">
+        <img id="mapToggleIcon" src="/assets/site-icon/map/web/icon-512.png" width="18" height="18" alt="" aria-hidden="true">
+    </a>
+
+    <!-- SITE CONTENT CONTAINER -->
+    <div id="siteContent" class="view-home">
+        <main class="hero-panel reveal-section">
+            <header class="sys-header">
+                <h1 class="reveal-item">CALLEN<span class="accent-dot">.</span></h1>
+            </header>
+
+            <div class="hero-main-grid">
+                <div class="hero-links tactical-grid socials">
+                    <a href="https://github.com/callenflynn" target="_blank" rel="noopener" class="keycap keycap-red reveal-item">
+                        <span class="keycap-icon"><img src="/assets/github.ico" alt=""></span>
+                        <span class="keycap-text">GITHUB</span>
+                    </a>
+
+                    <a href="https://discord.com/users/1409705687159668736" target="_blank" rel="noopener" class="keycap keycap-blue reveal-item">
+                        <span class="keycap-icon"><img src="/assets/discord.ico" alt=""></span>
+                        <span class="keycap-text">DISCORD</span>
+                    </a>
+
+                    <div class="keycap-wrapper keycap-green-wrap reveal-item">
+                        <a href="https://open.spotify.com/user/8mhqni5h0nxmjouk24zlf2x6u?trackId=3eZtvFincPvFVPzANPU5px" target="_blank" rel="noopener" class="keycap keycap-spotify">
+                            <span class="keycap-icon"><img src="/assets/spotify.ico" alt=""></span>
+                            <span class="keycap-text">SPOTIFY</span>
+                        </a>
+                        <span class="spotify-hint" aria-hidden="true">hover me</span>
+                        <div class="spotify-popup" aria-hidden="true">
+                            <div class="spotify-popup-header">
+                                <img src="/assets/spotify.ico" alt="">
+                                <span>RECENTLY PLAYED</span>
+                            </div>
+                            <img class="spotify-recent-svg" src="https://spotify-recently-played-readme.vercel.app/api?user=8mhqni5h0nxmjouk24zlf2x6u" alt="Recently played tracks" loading="eager">
+                        </div>
+                    </div>
+
+                    <a href="https://blog.callen.page/" target="_blank" rel="noopener" class="keycap keycap-pink reveal-item">
+                        <span class="keycap-icon"><img src="/assets/writefreely.svg" alt=""></span>
+                        <span class="keycap-text">BLOG</span>
+                    </a>
+                </div>
+
+                <section class="hero-live-feed reveal-item" aria-label="Live Discord activity">
+                    <header class="hero-live-header">
+                        <span>NOW</span>
+                        <span class="live-signal" id="liveSignal" aria-label="Live feed status"><i></i>SYNCING</span>
+                    </header>
+                    <div class="hero-live-body live-activity-card" id="liveActivityCard" data-state="loading">
+                        <div class="live-art-wrap" id="liveArtWrap">
+                            <img id="liveActivityArt" class="live-activity-art" src="" alt="" loading="eager">
+                            <div class="live-art-bg" aria-hidden="true">
+                                <div class="live-art-bg-layer" id="liveArtBgA"></div>
+                                <div class="live-art-bg-layer" id="liveArtBgB"></div>
+                            </div>
+                            <img id="liveArtIdle" class="live-art-idle" src="/assets/mii_1.gif" alt="mii" hidden loading="eager">
+                            <span class="live-art-placeholder" id="liveArtPlaceholder" aria-hidden="true">+</span>
+                        </div>
+                        <div class="hero-live-copy">
+                            <div class="hero-live-status">
+                                <span id="liveStatus">CONNECTING</span>
+                                <span id="livePresence">DISCORD: --</span>
+                            </div>
+                            <div class="live-identity">
+                                <img id="liveAvatar" class="live-avatar" src="/assets/discord.ico" alt="" width="32" height="32">
+                                <div class="live-identity-copy">
+                                    <strong id="liveName">CALLEN</strong>
+                                    <span id="liveHandle">DISCORD</span>
+                                </div>
+                            </div>
+                            <span class="live-activity-kicker" id="liveActivityKicker">CURRENTLY</span>
+                            <h2 id="liveActivityTitle">Reading the signal...</h2>
+                            <p id="liveActivityDetails">Checking Discord for current activity.</p>
+                            <div class="live-meta">
+                                <span id="liveActivityPlatform">LANYARD / LIVE</span>
+                                <span id="liveActivityElapsed"></span>
+                            </div>
+                            <div class="live-spotify-pill" id="liveSpotifyPill" hidden>
+                                <img class="live-spotify-art" src="" alt="">
+                                <img class="live-spotify-icon" src="/assets/spotify.ico" alt="">
+                                <div class="live-spotify-text">
+                                    <span class="live-spotify-song"></span>
+                                    <span class="live-spotify-artist"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="live-custom-status" id="liveCustomStatus" hidden></div>
+                    <p class="hero-live-updated" id="liveUpdated" aria-live="polite">WAITING FOR AN UPDATE</p>
+                </section>
+            </div>
+
+            <footer class="hero-footer">
+                <span class="term-line">&copy; <span id="year"></span> CALLEN FLYNN</span>
+                <div class="scroll-indicator" aria-hidden="true">
+                    <span class="scroll-arrow">↓</span>
+                    <span class="scroll-text">SCROLL</span>
+                </div>
+            </footer>
+        </main>
+
+        <!-- SECTIONS -->
+        <div class="sections">
+        <!-- GAMING -->
+        <section class="section tech-panel section-gaming reveal-section" aria-label="Gaming profiles">
+            <header class="panel-header">
+                <h2>PLAYING</h2>
+                <span class="crosshair" aria-hidden="true">+</span>
+            </header>
+            <div class="clinical-readout">
+                <div class="readout-header">
+                    <span>GAMES</span>
+                    <span>RECENT</span>
+                </div>
+                <p class="term-text">Games I keep coming back to.</p>
+                <div class="profile-grid">
+                    <a href="https://www.exophase.com/user/Tinnyimp7960770" target="_blank" rel="noopener" class="profile-card profile-card-exophase">
+                        <span class="profile-card-label"><img src="/assets/exophase.ico" alt="">Exophase <b class="card-arrow">↗</b></span>
+                        <img class="profile-card-image" src="https://card.exophase.com/2/0/290206.png?1782584284" alt="Callen's Exophase profile card" loading="lazy">
+                    </a>
+                    <a href="https://www.xbox.com/en-US/play/user/TinnyImp7960770" target="_blank" rel="noopener" class="profile-card xbox-card">
+                        <span class="profile-card-label"><img src="/assets/xbox.ico" alt="">Xbox <b class="card-arrow">↗</b></span>
+                        <img class="profile-card-image" src="https://www.trueachievements.com/gamercards/TinnyImp7960770.png" alt="Callen's Xbox gamer card" loading="lazy">
+                    </a>
+                    <a href="https://steamcommunity.com/id/Cal151/" target="_blank" rel="noopener" class="profile-card">
+                        <span class="profile-card-label"><img src="/assets/steam.ico" alt="">Steam <b class="card-arrow">↗</b></span>
+                        <img class="profile-card-image" src="https://steeeam.vercel.app/api/76561199166083823" alt="Callen's Steam profile card" loading="lazy">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MINECRAFT -->
+        <section class="section tech-panel section-world reveal-section" aria-label="Minecraft">
+            <header class="panel-header">
+                <h2>CONCORD SMP</h2>
+                <span class="crosshair" aria-hidden="true">+</span>
+            </header>
+            <div class="clinical-readout">
+                <div class="readout-header">
+                    <span>SEASONS 3 + 4</span>
+                </div>
+                <p class="term-text">A Minecraft server built with friends.</p>
+                <div class="mc-grid">
+                    <a href="https://concord-smp.vercel.app" target="_blank" rel="noopener" class="mc-card show-bg">
+                        <img class="mc-bg" src="https://concord-smp.vercel.app/images/screenshot-43.png" alt="" aria-hidden="true" loading="lazy">
+                        <h3>Concord SMP</h3>
+                        <span class="mc-season">Season 3</span>
+                        <p>A Minecraft server built for friends.</p>
+                        <span class="mc-link">Website &#8599;</span>
+                    </a>
+                    <a href="https://mc.callen.page" target="_blank" rel="noopener" class="mc-card">
+                        <h3>Concord SMP</h3>
+                        <span class="mc-season">Season 4</span>
+                        <p>The latest season, now live.</p>
+                        <span class="mc-link">Play &#8599;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CODING -->
+        <section class="section tech-panel section-dev reveal-section" aria-label="Development">
+            <header class="panel-header">
+                <h2>PROJECTS</h2>
+                <span class="crosshair" aria-hidden="true">+</span>
+            </header>
+            <div class="clinical-readout">
+                <div class="readout-header">
+                    <span>CODE</span>
+                    <span>COLLABORATIONS</span>
+                </div>
+                <p class="term-text">Things I made, maintain, or want to make stranger.</p>
+                <div class="dev-grid">
+
+                    <a href="https://cstaks.github.io/" target="_blank" rel="noopener" class="mc-card">
+                        <h3>Cstaks</h3>
+                        <span class="mc-season">Studio</span>
+                        <span class="mc-season">Founder</span>
+                        <p>My development studio.</p>
+                        <span class="mc-link">Visit &#8599;</span>
+                    </a>
+                    <a href="https://quack.callen.page/" target="_blank" rel="noopener" class="mc-card">
+                        <h3>Quack Notes</h3>
+                        <span class="mc-season">Tool</span>
+                        <p>A note-taking app.</p>
+                        <span class="mc-link">Open &#8599;</span>
+                    </a>
+                </div>
+                <div class="coding-grid">
+                    <a href="https://github.com/callenflynn" target="_blank" rel="noopener" class="coding-card" aria-label="Callen's GitHub profile">
+                        <img src="https://github-readme-streak-stats.herokuapp.com/?user=callenflynn&theme=default&hide_border=true&background=050505&stroke=E0E0E0&ring=FF3B00&fire=FF3B00&currStreakLabel=E0E0E0&sideLabels=E0E0E0&currStreakNum=E0E0E0&sideNums=E0E0E0&dates=777777" alt="GitHub Streak" loading="lazy">
+                    </a>
+                    <a href="https://github.com/callenflynn" target="_blank" rel="noopener" class="contrib-card" aria-label="Callen's GitHub contribution calendar">
+                        <span class="contrib-label">CONTRIBUTIONS <b class="card-arrow">↗</b></span>
+                        <img class="contrib-chart" src="https://ghchart.rshah.org/FF3B00/callenflynn" alt="Callen's GitHub contribution calendar" loading="lazy">
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+    </div> <!-- END #siteContent -->
+
+    <!-- MAP VIEW CONTAINER -->
+    <div id="mapContent" class="view-map" hidden>
+        <main class="hero-panel reveal-section">
+            <header class="sys-header">
+                <span class="sys-label" aria-hidden="true">[SYS.MAP]</span>
+                <h1 class="reveal-item">SITE<span class="accent-dot">.</span>MAP</h1>
+            </header>
+
+            <p class="term-text reveal-item">A map of the places that make up callen.page.</p>
+
+            <div class="map-groups">
+                <section class="map-group" aria-labelledby="map-group-connect">
+                    <header class="map-group-header">
+                        <h2 id="map-group-connect">CONNECT</h2>
+                        <span class="crosshair" aria-hidden="true">+</span>
+                    </header>
+                    <div class="tactical-grid">
+                        <a href="https://callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="Main website with my socials.">
+                            <span class="keycap-icon">🏠</span>
+                            <span class="keycap-text">HOME</span>
+                        </a>
+                        <a href="https://blog.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="My blog.">
+                            <span class="keycap-icon"><img src="/assets/writefreely.svg" alt=""></span>
+                            <span class="keycap-text">BLOG</span>
+                        </a>
+                        <a href="https://mastodon.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="My Mastodon account.">
+                            <span class="keycap-icon"><img src="/assets/mastodon.svg" alt=""></span>
+                            <span class="keycap-text">MASTODON</span>
+                        </a>
+                        <a href="https://rss.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="My FreshRSS feed.">
+                            <span class="keycap-icon"><img src="/assets/freshrss.svg" alt=""></span>
+                            <span class="keycap-text">RSS</span>
+                        </a>
+                        <a href="https://hermes-office.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="Hermes3D virtual office.">
+                            <span class="keycap-icon"><img src="/assets/hermes.svg" alt=""></span>
+                            <span class="keycap-text">HERMES-OFFICE</span>
+                        </a>
+                        <a href="https://hermes.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="Hermes agent web UI.">
+                            <span class="keycap-icon"><img src="/assets/hermes.svg" alt=""></span>
+                            <span class="keycap-text">HERMES</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="map-group" aria-labelledby="map-group-media">
+                    <header class="map-group-header">
+                        <h2 id="map-group-media">MEDIA</h2>
+                        <span class="crosshair" aria-hidden="true">+</span>
+                    </header>
+                    <div class="tactical-grid">
+                        <a href="https://cflix.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="My Jellyfin client.">
+                            <span class="keycap-icon"><img src="/assets/jellyfin.svg" alt=""></span>
+                            <span class="keycap-text">CFLIX</span>
+                        </a>
+                        <a href="https://seerr.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="Overseerr media requests.">
+                            <span class="keycap-icon"><img src="/assets/seerr.svg" alt=""></span>
+                            <span class="keycap-text">SEERR</span>
+                        </a>
+                        <a href="https://photos.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="Photos (Lychee)">
+                            <span class="keycap-icon"><img src="/assets/lychee.webp" alt=""></span>
+                            <span class="keycap-text">Photos (Lychee)</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="map-group" aria-labelledby="map-group-infrastructure">
+                    <header class="map-group-header">
+                        <h2 id="map-group-infrastructure">INFRASTRUCTURE</h2>
+                        <span class="crosshair" aria-hidden="true">+</span>
+                    </header>
+                    <div class="tactical-grid">
+                        <a href="https://search.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="Search engine.">
+                            <span class="keycap-icon"><img src="/assets/searxng.svg" alt=""></span>
+                            <span class="keycap-text">SEARXNG</span>
+                        </a>
+                        <a href="https://dash.callen.page/" target="_blank" rel="noopener" class="keycap reveal-item" title="Homarr Dashboard.">
+                            <span class="keycap-icon"><img src="/assets/homarr.svg" alt=""></span>
+                            <span class="keycap-text">DASH</span>
+                        </a>
+                        <a href="https://netdata.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="Netdata monitor.">
+                            <span class="keycap-icon"><img src="/assets/netdata.svg" alt=""></span>
+                            <span class="keycap-text">NETDATA</span>
+                        </a>
+                        <a href="https://uptime-kuma.callen.page/status/default" target="_blank" rel="noopener" class="keycap reveal-item" title="Uptime Kuma monitor.">
+                            <span class="keycap-icon"><img src="/assets/uptime-kuma.svg" alt=""></span>
+                            <span class="keycap-text">UPTIME</span>
+                        </a>
+                        <a href="https://n8n.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="n8n workflow.">
+                            <span class="keycap-icon"><img src="/assets/n8n.svg" alt=""></span>
+                            <span class="keycap-text">N8N</span>
+                        </a>
+                        <a href="https://omniroute.callen.page/dashboard/endpoint" target="_blank" rel="noopener" class="keycap reveal-item" title="OmniRoute.">
+                            <span class="keycap-icon"><img src="/assets/omniroute-dark.svg" alt=""></span>
+                            <span class="keycap-text">OMNIROUTE</span>
+                        </a>
+                        <a href="https://webui.callen.page" target="_blank" rel="noopener" class="keycap reveal-item" title="Open WebUI.">
+                            <span class="keycap-icon"><img src="/assets/open-webui.svg" alt=""></span>
+                            <span class="keycap-text">WEBUI</span>
+                        </a>
+                        <a href="https://penpot.callen.page/" target="_blank" rel="noopener" class="keycap reveal-item" title="Penpot">
+                            <span class="keycap-icon"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/penpot.svg" alt=""></span>
+                            <span class="keycap-text">PENPOT</span>
+                        </a>
+                    </div>
+                </section>
+
+
+                <section class="map-group" aria-labelledby="map-group-projects">
+                    <header class="map-group-header">
+                        <h2 id="map-group-projects">PROJECTS</h2>
+                        <span class="crosshair" aria-hidden="true">+</span>
+                    </header>
+
+                    <div class="tactical-grid">
+                        <a href="https://callenflynn.github.io/Typer/"
+                        target="_blank"
+                        rel="noopener"
+                        class="keycap reveal-item"
+                        title="Typer">
+                            <span class="keycap-text">TYPER</span>
+                        </a>
+
+                        <a href="https://agentkit.callen.page/"
+                        target="_blank"
+                        rel="noopener"
+                        class="keycap reveal-item"
+                        title="AgentKit">
+                            <span class="keycap-icon">
+                                <img src="/assets/agentkit-black.svg" alt="">
+                            </span>
+                            <span class="keycap-text">AGENTKIT</span>
+                        </a>
+                    </div>
+                </section>
+
+
+                <section class="map-group" aria-labelledby="map-group-archive">
+                    <header class="map-group-header">
+                        <h2 id="map-group-archive">ARCHIVE</h2>
+                        <span class="crosshair" aria-hidden="true">+</span>
+                    </header>
+                    <div class="tactical-grid">
+                        <a href="https://callen.page/old/" target="_blank" rel="noopener" class="keycap reveal-item" title="Old Site">
+                            <span class="keycap-icon"><img src="/assets/site-icon/web/icon-512.png" alt=""></span>
+                            <span class="keycap-text">OLD SITE</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="hero-footer">
+                <span class="term-line">&copy; <span id="yearMap"></span> CALLEN_FLYNN // SYS.MAP</span>
+            </footer>
+        </main>
+    </div> <!-- END #mapContent -->
+
+    <!-- ── SECRET TERMINAL ── -->
+    <button class="secret-terminal-btn" id="secretTerminalBtn" aria-label="Open hidden terminal" title="???">
+        <span aria-hidden="true">+</span>
+    </button>
+
+    <div class="ascii-overlay" id="asciiOverlay" role="dialog" aria-modal="true" aria-label="C ASCII art" hidden>
+        <div class="ascii-overlay-panel">
+            <header class="ascii-overlay-header">
+                <span class="ascii-overlay-file">FILE: <b>C-ASCII.TXT</b></span>
+                <span class="ascii-overlay-actions">
+                    <span class="ascii-overlay-hint">[ESC] TO EXIT</span>
+                    <button class="ascii-overlay-close" id="asciiOverlayClose" aria-label="Close hidden terminal">✕</button>
+                </span>
+            </header>
+            <div class="ascii-overlay-body" id="asciiOverlayBody">
+                <pre class="ascii-art" id="asciiArt"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+    <script src="/script.js"></script>
+</body>
+</html>
