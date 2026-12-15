@@ -4,7 +4,7 @@
 // Bump CACHE_VERSION whenever the image set changes so stale files get
 // purged and re-fetched.
 
-const CACHE_NAME = "callen-images-v1";
+const CACHE_NAME = "callen-images-v2";
 const IMAGE_EXTENSIONS = /\.(webp|jpg|jpeg|png|gif|svg|ico|avif)(\?.*)?$/i;
 
 self.addEventListener("install", () => {
@@ -34,7 +34,15 @@ self.addEventListener("fetch", (event) => {
     // Only cache our own origin's images; leave cross-origin requests
     // (Lanyard, Discord CDN, fonts, etc.) and everything else untouched.
     if (url.origin !== self.location.origin) return;
-    if (!IMAGE_EXTENSIONS.test(url.pathname)) return;
+
+    // Pages, CSS and JS were once served "immutable, max-age=1y", so browsers
+    // that visited back then would never ask for updates. Force a revalidation
+    // (cheap 304 via ETag when unchanged) so they always get the latest deploy.
+    if (!IMAGE_EXTENSIONS.test(url.pathname)) {
+        if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/_vercel/")) return;
+        event.respondWith(fetch(new Request(request, { cache: "no-cache" })));
+        return;
+    }
 
     // Cache-first: serve from disk when available, otherwise fetch and store.
     event.respondWith(

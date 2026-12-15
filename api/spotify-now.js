@@ -109,8 +109,9 @@ module.exports = async function handler(req, res) {
     try {
         accessToken = await getAccessToken();
     } catch (error) {
-        // Surface config/refresh problems clearly rather than a silent blank card.
-        return sendJson(res, 500, { success: false, error: error.message });
+        // Log the detail server-side (Vercel logs); never echo token errors to visitors.
+        console.error("Spotify token error:", error.message);
+        return sendJson(res, 500, { success: false, error: "Spotify unavailable" });
     }
 
     try {
@@ -153,6 +154,7 @@ module.exports = async function handler(req, res) {
             },
         });
     } catch (error) {
-        return sendJson(res, 200, { success: true, playing: false, error: error.message });
+        console.error("Spotify now-playing error:", error.message);
+        return sendJson(res, 200, { success: true, playing: false });
     }
 };

@@ -5,6 +5,8 @@ const ALLOWED_HOSTS = new Set([
     "rss.callen.page",
     "cflix.callen.page",
     "search.callen.page",
+    "seerr.callen.page",
+    "photos.callen.page",
     "dash.callen.page",
     "netdata.callen.page",
     "uptime-kuma.callen.page",
@@ -43,6 +45,12 @@ module.exports = async function handler(req, res) {
         return sendJson(res, 400, { error: "Invalid URL" });
     }
 
+    // https on the default port only: stops the proxy being used to probe
+    // other ports/protocols on the allowed hosts.
+    if (parsed.protocol !== "https:" || parsed.port || parsed.username || parsed.password) {
+        return sendJson(res, 400, { error: "Only https URLs on the default port are allowed" });
+    }
+
     if (!ALLOWED_HOSTS.has(parsed.hostname)) {
         return sendJson(res, 403, { error: "Host not allowed for health check" });
     }
@@ -53,6 +61,7 @@ module.exports = async function handler(req, res) {
     try {
         const response = await fetch(parsed.href, {
             method: "GET",
+            redirect: "manual",
             headers: {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
             },
